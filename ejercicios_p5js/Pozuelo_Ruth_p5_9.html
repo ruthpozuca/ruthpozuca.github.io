@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 9 - Estado y movimiento (Animación del sol)</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+  // 1. Variables GLOBALES (usadas en setup y draw)
+  let x, y, v, d, r;
+
+  function setup() {
+    createCanvas(800, 400);
+
+    // --- FASE 1: INICIALIZACIÓN (se ejecuta una sola vez) ---
+    // Diámetro del sol proporcional al lienzo (15% del lado menor)
+    d = min(width, height) * 0.15;
+    
+    // Variable derivada: radio del sol
+    r = d / 2;
+
+    // Posición inicial: fuera del borde izquierdo para entrar progresivamente
+    x = -r;
+    y = height * 0.35;
+
+    // Velocidad de avance horizontal proporcional al ancho del lienzo
+    v = width / 400;
+  }
+
+  function draw() {
+    // --- FASE 2: DIBUJO Y REDIBUJADO DE LA ESCENA ---
+    // 1. Repintar el cielo para borrar el fotograma anterior
+    background(135, 206, 235);
+
+    // 2. Dibujar elementos estáticos del paisaje (Montañas marrones más pequeñas en los lados)
+    noStroke();
+    
+    // Montaña 1 (Izquierda - Marrón cálido)
+    fill(140, 85, 45);
+    triangle(width * 0.05, height * 0.8, width * 0.20, height * 0.55, width * 0.35, height * 0.8);
+
+    // Montaña 2 (Derecha - Marrón oscuro)
+    fill(110, 60, 30);
+    triangle(width * 0.65, height * 0.8, width * 0.80, height * 0.58, width * 0.95, height * 0.8);
+
+    // 3. Dibujar el Suelo / Césped
+    fill(34, 139, 34);
+    rect(0, height * 0.8, width, height * 0.2);
+
+    // 4. Dibujar el Sol móvil en su posición actual (x, y)
+    fill(255, 210, 0);
+    circle(x, y, d);
+
+    // --- FASE 3: ACTUALIZACIÓN DE LA POSICIÓN ---
+    // Actualizar la coordenada x para el siguiente fotograma
+    x = x + v;
+    y = y + 0.3;
+    d = d + 0.15;
+  }
+</script>
+</body>
+</html>
