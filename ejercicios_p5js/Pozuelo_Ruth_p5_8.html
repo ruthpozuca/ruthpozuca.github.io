@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 8 - Variables y geometría</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+  // 1. DECLARACIÓN de variables (sin valor inicial)
+  let xSol, ySol, dSol;
+  let xLuna, yLuna, dLuna;
+
+  function setup() {
+    createCanvas(800, 400);
+
+    // 2. INICIALIZACIÓN usando width y height
+    xSol = width * 0.25; // 25 % del ancho
+    ySol = height * 0.35; // 35 % del alto
+    dSol = height * 0.20; // 20 % del alto
+
+    // 3. Variables derivadas (dependen de otras variables)
+    xLuna = width * 0.75; // 75 % del ancho
+    yLuna = ySol;         // Misma altura que el sol (dependencia 1)
+    dLuna = dSol / 2;     // Mitad del diámetro del sol (dependencia 2)
+
+    // 4. Dibujo estático de la escena
+    // Fondo de cielo
+    background(135, 206, 235);
+
+    // Suelo / Paisaje
+    noStroke();
+    fill(34, 139, 34);
+    rect(0, height * 0.7, width, height * 0.3);
+
+    // Dibujo del Sol (usando exclusivamente sus variables)
+    fill(255, 205, 0);
+    circle(xSol, ySol, dSol);
+
+    // Dibujo de la Luna (usando exclusivamente sus variables)
+    fill(220, 225, 235);
+    circle(xLuna, yLuna, dLuna);    
+
+    // Dibujo de las dos Montañas (triángulos)
+    // Montaña 1 (Izquierda)
+    fill(130, 130, 140);
+    triangle(width * 0.05, height * 0.7, width * 0.3, height * 0.38, width * 0.55, height * 0.7);
+
+    // Montaña 2 (Derecha)
+    fill(100, 100, 110);
+    triangle(width * 0.4, height * 0.7, width * 0.65, height * 0.4, width * 0.9, height * 0.7);
+
+   
+  }
+</script>
+</body>
+</html>
