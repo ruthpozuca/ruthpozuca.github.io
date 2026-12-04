@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title> Práctica 10. Dos movimientos independientes </title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+  // 1. Variables GLOBALES (usadas en setup y draw)
+  let xSol, ySol, vSol, dSol, rSol;
+  let xLuna, yLuna, vLuna, dLuna, rLuna;
+  
+  function setup() {
+    createCanvas(800, 400);
+
+
+    dSol = min(width, height) * 0.15;
+    rSol = dSol / 2;
+    xSol = -rSol;
+    ySol = height * 0.35;
+    vSol = width / 400;
+
+    dLuna = dSol / 1.15;
+    rLuna = dLuna / 2;
+    xLuna = 27*(-rLuna);
+    yLuna = ySol + height * 0.1;
+    vLuna = vSol / 1.2;
+
+  }
+
+  function draw() {
+    // 1. Repintar el cielo para borrar el fotograma anterior
+    background(135, 206, 235);
+    // 3. La escena se redibuja en cada fotograma.
+    background(30, 30, 120);
+    noStroke();
+    fill(20, 120, 40);
+    rect(0, height * 0.8, width, height * 0.2);
+
+   
+    // 4. Sol y luna
+    fill(255, 210, 0);
+    circle(xSol, ySol, dSol);
+
+
+    fill(230);
+    circle(xLuna, yLuna, dLuna);
+
+
+    // 2. Montañas marrones 
+    noStroke();
+    
+    // Montaña 1 
+    fill(140, 85, 45);
+    triangle(width * 0.05, height * 0.8, width * 0.20, height * 0.55, width * 0.35, height * 0.8);
+
+    // Montaña 2 
+    fill(110, 60, 30);
+    triangle(width * 0.65, height * 0.8, width * 0.80, height * 0.58, width * 0.95, height * 0.8);
+
+    // 3. Césped
+    fill(34, 139, 34);
+    rect(0, height * 0.8, width, height * 0.2)
+
+
+   // 5. CADA objeto actualiza su propio estado.
+   xSol = xSol + vSol;
+   xLuna = xLuna + vLuna;
+
+  }
+</script>
+</body>
+</html>
