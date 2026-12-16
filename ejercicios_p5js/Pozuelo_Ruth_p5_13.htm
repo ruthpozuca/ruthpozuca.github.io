@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 12 - Sistema Solar estático</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+// PRÁCTICA 12: Sistema Solar completo 
+
+// 1. Declaración de variables generales
+let centroX, centroY, escala, diametroSol;
+
+// 2. Declaración de variables por planeta (radio, diámetro, ángulo y coordenadas calculadas)
+let radioMercurio, diametroMercurio, anguloMercurio, xMercurio, yMercurio;
+let radioVenus, diametroVenus, anguloVenus, xVenus, yVenus;
+let radioTierra, diametroTierra, anguloTierra, xTierra, yTierra, velocidadTierra;
+let radioMarte, diametroMarte, anguloMarte, xMarte, yMarte;
+let radioJupiter, diametroJupiter, anguloJupiter, xJupiter, yJupiter;
+let radioSaturno, diametroSaturno, anguloSaturno, xSaturno, ySaturno;
+let radioUrano, diametroUrano, anguloUrano, xUrano, yUrano;
+let radioNeptuno, diametroNeptuno, anguloNeptuno, xNeptuno, yNeptuno;
+
+function setup() {
+  // 3. Creación del lienzo cuadrado
+  createCanvas(800, 800);
+  centroX = width / 2;
+  centroY = height / 2;
+  escala = min(width, height);
+
+  // Diámetro del Sol
+  diametroSol = escala * 0.08;
+
+  // 4. Inicialización de los 8 planetas (según los parámetros de la práctica)
+  // Mercurio
+  radioMercurio = escala * 0.11;
+  diametroMercurio = escala * 0.012;
+  anguloMercurio = 0;
+
+  // Venus
+  radioVenus = escala * 0.15;
+  diametroVenus = escala * 0.020;
+  anguloVenus = PI / 4;
+
+  // Tierra
+  radioTierra = escala * 0.20;
+  diametroTierra = diametroSol * 0.28;
+  anguloTierra = PI / 2;
+  velocidadTierra = 0.01;
+
+
+  // Marte
+  radioMarte = escala * 0.245;
+  diametroMarte = escala * 0.014;
+  anguloMarte = (3 * PI) / 4;
+
+  // Júpiter
+  radioJupiter = escala * 0.30;
+  diametroJupiter = escala * 0.0525;
+  anguloJupiter = PI;
+
+  // Saturno
+  radioSaturno = escala * 0.365;
+  diametroSaturno = escala * 0.0425;
+  anguloSaturno = (5 * PI) / 4;
+
+  // Urano
+  radioUrano = escala * 0.425;
+  diametroUrano = escala * 0.030;
+  anguloUrano = (3 * PI) / 2;
+
+  // Neptuno
+  radioNeptuno = escala * 0.465;
+  diametroNeptuno = escala * 0.030;
+  anguloNeptuno = (7 * PI) / 4;
+}
+
+  function draw() {
+
+  // 5. Fondo del espacio
+  background(12, 20, 43);
+
+  // 6. Dibujo de las 8 órbitas (circunferencias con 2 * radio)
+  noFill();
+  stroke(90);
+  circle(centroX, centroY, 2 * radioMercurio);
+  circle(centroX, centroY, 2 * radioVenus);
+  circle(centroX, centroY, 2 * radioTierra);
+  circle(centroX, centroY, 2 * radioMarte);
+  circle(centroX, centroY, 2 * radioJupiter);
+  circle(centroX, centroY, 2 * radioSaturno);
+  circle(centroX, centroY, 2 * radioUrano);
+  circle(centroX, centroY, 2 * radioNeptuno);
+
+  // 7. Dibujo del Sol en el centro
+  noStroke();
+  fill(255, 210, 0); // Amarillo
+  circle(centroX, centroY, diametroSol);
+
+  // 8. Cálculo de coordenadas (cos y sin) y dibujo de cada planeta
+
+  // Mercurio (Gris)
+  xMercurio = centroX + cos(anguloMercurio) * radioMercurio;
+  yMercurio = centroY + sin(anguloMercurio) * radioMercurio;
+  fill(165, 165, 165);
+  circle(xMercurio, yMercurio, diametroMercurio);
+
+  // Venus (Ocre / Crema)
+  xVenus = centroX + cos(anguloVenus) * radioVenus;
+  yVenus = centroY + sin(anguloVenus) * radioVenus;
+  fill(230, 190, 130);
+  circle(xVenus, yVenus, diametroVenus);
+
+  // Tierra (Azul)
+  xTierra = centroX + cos(anguloTierra) * radioTierra;
+  yTierra = centroY + sin(anguloTierra) * radioTierra;
+  fill(50, 140, 230);
+  circle(xTierra, yTierra, diametroTierra);
+  anguloTierra = anguloTierra + velocidadTierra;
+
+  // Marte (Rojizo)
+  xMarte = centroX + cos(anguloMarte) * radioMarte;
+  yMarte = centroY + sin(anguloMarte) * radioMarte;
+  fill(210, 85, 45);
+  circle(xMarte, yMarte, diametroMarte);
+
+  // Júpiter (Marrón claro)
+  xJupiter = centroX + cos(anguloJupiter) * radioJupiter;
+  yJupiter = centroY + sin(anguloJupiter) * radioJupiter;
+  fill(200, 140, 90);
+  circle(xJupiter, yJupiter, diametroJupiter);
+
+  // Saturno (Dorado)
+  xSaturno = centroX + cos(anguloSaturno) * radioSaturno;
+  ySaturno = centroY + sin(anguloSaturno) * radioSaturno;
+  fill(220, 195, 120);
+  circle(xSaturno, ySaturno, diametroSaturno);
+
+  // Urano (Cian)
+  xUrano = centroX + cos(anguloUrano) * radioUrano;
+  yUrano = centroY + sin(anguloUrano) * radioUrano;
+  fill(120, 210, 210);
+  circle(xUrano, yUrano, diametroUrano);
+
+  // Neptuno (Azul oscuro)
+  xNeptuno = centroX + cos(anguloNeptuno) * radioNeptuno;
+  yNeptuno = centroY + sin(anguloNeptuno) * radioNeptuno;
+  fill(40, 75, 190);
+  circle(xNeptuno, yNeptuno, diametroNeptuno);
+}
+</script>
+</body>
+</html>
